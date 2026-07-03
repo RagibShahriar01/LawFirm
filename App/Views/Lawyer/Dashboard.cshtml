@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Lawyer Dashboard";
+}
+
+<h2>Welcome, @Context.Session.GetString("Uname")!</h2>
+<hr />
+<div class="row mt-3">
+    <div class="col-md-4 mb-3">
+        <div class="card text-center p-3">
+            <h5>My Profile</h5>
+            <p class="text-muted">View and edit your information</p>
+            <a href="/Lawyer/Profile" class="btn btn-dark btn-sm">Profile</a>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card text-center p-3">
+            <h5>Customer List</h5>
+            <p class="text-muted">Customers who booked you</p>
+            <a href="/Lawyer/CustomerList" class="btn btn-dark btn-sm">View Customers</a>
+        </div>
+    </div>
+</div>

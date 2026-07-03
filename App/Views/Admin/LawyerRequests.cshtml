@@ -1,0 +1,53 @@
+﻿@model IEnumerable<BLL.DTOs.LawyerDTO>
+@{
+    ViewData["Title"] = "Lawyer Requests";
+}
+
+<h2>Lawyer Registration Requests</h2>
+<a href="/Admin/Dashboard" class="btn btn-outline-secondary btn-sm mb-3">← Back to Dashboard</a>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No pending lawyer requests.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Phone</th>
+                <th>Institution</th>
+                <th>Speciality</th>
+                <th>Experience</th>
+                <th>Won</th>
+                <th>Lost</th>
+                <th>Rate (BDT/hr)</th>
+                <th>Username</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Age</td>
+                    <td>@item.Phone</td>
+                    <td>@item.LawPassedFrom</td>
+                    <td>@item.Speciality</td>
+                    <td>@item.Experience yrs</td>
+                    <td>@item.CaseWon</td>
+                    <td>@item.CaseLost</td>
+                    <td>@item.ChargePerHour</td>
+                    <td>@item.Username</td>
+                    <td>
+                        <a href="/Admin/ApproveLawyer/@item.Id" class="btn btn-success btn-sm">Approve</a>
+                        <a href="/Admin/RejectLawyer/@item.Id" class="btn btn-danger btn-sm">Reject</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

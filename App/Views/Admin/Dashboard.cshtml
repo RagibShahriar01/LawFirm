@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2>Admin Dashboard</h2>
+<hr />
+<div class="row mt-3">
+    <div class="col-md-3 mb-3">
+        <div class="card text-center p-3">
+            <h5>Lawyer Requests</h5>
+            <p class="text-muted">Pending lawyer registrations</p>
+            <a href="/Admin/LawyerRequests" class="btn btn-dark btn-sm">View Requests</a>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center p-3">
+            <h5>List of Customers</h5>
+            <p class="text-muted">All registered customers</p>
+            <a href="/Admin/CustomerList" class="btn btn-dark btn-sm">View Customers</a>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center p-3">
+            <h5>Approved Lawyers</h5>
+            <p class="text-muted">Currently active lawyers</p>
+            <a href="/Admin/ApprovedLawyers" class="btn btn-dark btn-sm">View Lawyers</a>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center p-3">
+            <h5>Payment Verification</h5>
+            <p class="text-muted">Pending payment approvals</p>
+            <a href="/Admin/PaymentVerification" class="btn btn-dark btn-sm">Verify Payments</a>
+        </div>
+    </div>
+
+</div>

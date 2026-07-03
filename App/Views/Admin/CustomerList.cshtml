@@ -1,0 +1,44 @@
+﻿@model IEnumerable<BLL.DTOs.CustomerDTO>
+@{
+    ViewData["Title"] = "Customer List";
+}
+
+<h2>Registered Customers</h2>
+<a href="/Admin/Dashboard" class="btn btn-outline-secondary btn-sm mb-3">← Back to Dashboard</a>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No registered customers.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Username</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Age</td>
+                    <td>@item.Phone</td>
+                    <td>@item.Address</td>
+                    <td>@item.Username</td>
+                    <td>
+                        <a href="/Admin/DeleteCustomer/@item.Id"
+                           onclick="return confirm('Delete this customer?')"
+                           class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

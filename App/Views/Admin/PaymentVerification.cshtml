@@ -1,0 +1,43 @@
+﻿@model IEnumerable<BLL.DTOs.BookingDTO>
+@{
+    ViewData["Title"] = "Payment Verification";
+}
+
+<h2>Pending Payment Verification</h2>
+<a href="/Admin/Dashboard" class="btn btn-outline-secondary btn-sm mb-3">← Back to Dashboard</a>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No pending payments.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Customer</th>
+                <th>Lawyer</th>
+                <th>Bkash Number</th>
+                <th>Transaction No.</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.CustomerName</td>
+                    <td>@item.LawyerName</td>
+                    <td>@item.BkashPhone</td>
+                    <td>@item.TransactionNumber</td>
+                    <td>@item.CreatedAt.ToString("dd MMM yyyy")</td>
+                    <td>
+                        <a href="/Admin/ApprovePayment/@item.Id" class="btn btn-success btn-sm">Payment Done</a>
+                        <a href="/Admin/RejectPayment/@item.Id" class="btn btn-danger btn-sm">Payment Not Done</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

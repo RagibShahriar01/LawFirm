@@ -1,0 +1,36 @@
+﻿@model IEnumerable<BLL.DTOs.BookingDTO>
+@{
+    ViewData["Title"] = "My Customers";
+}
+
+<h2>Customers Who Booked Me</h2>
+<a href="/Lawyer/Dashboard" class="btn btn-outline-secondary btn-sm mb-3">← Back to Dashboard</a>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No confirmed bookings yet.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Customer Name</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Booked On</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.CustomerName</td>
+                    <td>@item.CustomerPhone</td>
+                    <td>@item.CustomerAddress</td>
+                    <td>@item.CreatedAt.ToString("dd MMM yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

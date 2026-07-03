@@ -1,0 +1,62 @@
+﻿@model IEnumerable<BLL.DTOs.BookingDTO>
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<h2>My Booked Lawyers</h2>
+<a href="/Customer/Dashboard" class="btn btn-outline-secondary btn-sm mb-3">← Back to Profile</a>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">You have not booked any lawyer yet.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Lawyer</th>
+                <th>Speciality</th>
+                <th>Rate (BDT/hr)</th>
+                <th>Lawyer Contact</th>
+                <th>Payment Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.LawyerName</td>
+                    <td>@item.LawyerSpeciality</td>
+                    <td>@item.LawyerChargePerHour</td>
+                    <td>
+                        @if (item.PaymentStatus == 1)
+                        {
+                            <span class="text-success fw-bold">@item.LawyerPhone</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Hidden until payment approved</span>
+                        }
+                    </td>
+                    <td>
+                        @if (item.PaymentStatus == 0)
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                        else if (item.PaymentStatus == 1)
+                        {
+                            <span class="badge bg-success">Approved</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Rejected</span>
+                        }
+                    </td>
+                    <td>@item.CreatedAt.ToString("dd MMM yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

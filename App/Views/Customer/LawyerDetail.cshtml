@@ -1,0 +1,33 @@
+﻿@model BLL.DTOs.LawyerDTO
+@{
+    ViewData["Title"] = "Lawyer Details";
+}
+
+<a href="/Customer/Index" class="btn btn-outline-secondary btn-sm mb-3">← Back to Lawyers</a>
+
+<div class="card" style="max-width: 600px;">
+    <div class="card-body">
+        <h3 class="card-title">@Model.Name</h3>
+        <hr/>
+        <table class="table table-borderless mb-0">
+            <tr><td><strong>Speciality</strong></td><td>@Model.Speciality</td></tr>
+            <tr><td><strong>Age</strong></td><td>@Model.Age</td></tr>
+            <tr><td><strong>Experience</strong></td><td>@Model.Experience years</td></tr>
+            <tr><td><strong>Law Passed From</strong></td><td>@Model.LawPassedFrom</td></tr>
+            <tr><td><strong>Cases Won</strong></td><td>@Model.CaseWon</td></tr>
+            <tr><td><strong>Cases Lost</strong></td><td>@Model.CaseLost</td></tr>
+            <tr><td><strong>Charge Per Hour</strong></td><td>BDT @Model.ChargePerHour</td></tr>
+        </table>
+    </div>
+
+    <div class="card-footer">
+        @if ((bool)ViewBag.AlreadyBooked)
+        {
+            <button class="btn btn-secondary w-100" disabled>Already Booked / Pending</button>
+        }
+        else
+        {
+            <a href="/Customer/Payment/@Model.Id" class="btn btn-dark w-100">Start Consulting</a>
+        }
+    </div>
+</div>

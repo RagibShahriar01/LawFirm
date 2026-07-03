@@ -1,0 +1,75 @@
+﻿@model BLL.DTOs.LawyerDTO
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<h2>My Profile</h2>
+<a href="/Lawyer/Dashboard" class="btn btn-outline-secondary btn-sm mb-3">← Back to Dashboard</a>
+
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="Profile" method="post">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Age</label>
+                    <input asp-for="Age" type="number" class="form-control" />
+                    <span asp-validation-for="Age" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone</label>
+                    <input asp-for="Phone" class="form-control" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Law Passed From</label>
+                    <input asp-for="LawPassedFrom" class="form-control" />
+                    <span asp-validation-for="LawPassedFrom" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Cases Won</label>
+                    <input asp-for="CaseWon" type="number" class="form-control" />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Cases Lost</label>
+                    <input asp-for="CaseLost" type="number" class="form-control" />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Experience (yrs)</label>
+                    <input asp-for="Experience" type="number" class="form-control" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Speciality</label>
+                    <input asp-for="Speciality" class="form-control" />
+                    <span asp-validation-for="Speciality" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Charge Per Hour (BDT)</label>
+                    <input asp-for="ChargePerHour" type="number" class="form-control" />
+                    <span asp-validation-for="ChargePerHour" class="text-danger"></span>
+                </div>
+
+            </div>
+            <button type="submit" class="btn btn-dark">Update Profile</button>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

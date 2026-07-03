@@ -1,0 +1,77 @@
+﻿@model IEnumerable<BLL.DTOs.LawyerDTO>
+@{
+    ViewData["Title"] = "Find a Lawyer";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Available Lawyers</h2>
+    <a href="/Customer/Dashboard" class="btn btn-outline-dark btn-sm">My Profile</a>
+</div>
+
+<!-- Search & Filter Bar -->
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="search" id="searchInput" value="@ViewBag.Search"
+               class="form-control" placeholder="Search by name or speciality..." />
+    </div>
+    <div class="col-md-2">
+        <input type="number" name="minPrice"
+               class="form-control" placeholder="Min BDT" />
+    </div>
+    <div class="col-md-2">
+        <input type="number" name="maxPrice" value="@ViewBag.MaxPrice"
+               class="form-control" placeholder="Max BDT" />
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-dark w-100">Filter</button>
+    </div>
+    <div class="col-md-1">
+        <a href="/Customer/Index" class="btn btn-outline-secondary w-100">Reset</a>
+    </div>
+</form>
+
+<!-- Suggestion list for dynamic search -->
+<ul id="suggestionList" class="list-group mb-3" style="display:none; max-width:400px;"></ul>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No lawyers found matching your criteria.</p>
+}
+else
+{
+    <div class="row" id="lawyerCards">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-3 lawyer-card"
+                 data-name="@item.Name.ToLower()"
+                 data-speciality="@item.Speciality.ToLower()">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Name</h5>
+                        <p class="text-muted mb-1">@item.Speciality</p>
+                        <p class="mb-1"><small>Experience: @item.Experience years</small></p>
+                        <p class="mb-1"><small>Won: @item.CaseWon | Lost: @item.CaseLost</small></p>
+                        <p class="fw-bold">BDT @item.ChargePerHour / hr</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="/Customer/LawyerDetail/@item.Id" class="btn btn-dark btn-sm w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // Dynamic search – filters cards as user types
+        document.getElementById('searchInput').addEventListener('keyup', function () {
+            var query = this.value.toLowerCase();
+            document.querySelectorAll('.lawyer-card').forEach(function (card) {
+                var name = card.dataset.name;
+                var spec = card.dataset.speciality;
+                card.style.display = (name.includes(query) || spec.includes(query)) ? '' : 'none';
+            });
+        });
+    </script>
+}

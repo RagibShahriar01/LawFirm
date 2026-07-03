@@ -1,0 +1,42 @@
+﻿@model BLL.DTOs.BookingDTO
+@{
+    ViewData["Title"] = "Payment";
+    var lawyer = ViewBag.Lawyer as BLL.DTOs.LawyerDTO;
+}
+
+<h2>Book @lawyer?.Name</h2>
+<a href="/Customer/LawyerDetail/@Model.LawyerId" class="btn btn-outline-secondary btn-sm mb-3">← Back</a>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="alert alert-info">
+            <strong>Payment Instructions:</strong><br />
+            Send <strong>BDT @lawyer?.ChargePerHour</strong> via Bkash to:<br />
+            <h4 class="mt-2">01711-000000</h4>
+            <small>Use this number for all payments to LawFirm.</small>
+        </div>
+
+        <form asp-action="Payment" method="post">
+            <input type="hidden" name="LawyerId" value="@Model.LawyerId" />
+            <div class="mb-3">
+                <label class="form-label">Your Bkash Number</label>
+                <input asp-for="BkashPhone" class="form-control" placeholder="01XXXXXXXXX" />
+                <span asp-validation-for="BkashPhone" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Transaction ID</label>
+                <input asp-for="TransactionNumber" class="form-control" placeholder="e.g. 8ABC123XY" />
+                <span asp-validation-for="TransactionNumber" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-dark w-100">Submit Payment</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
